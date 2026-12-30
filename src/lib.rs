@@ -135,15 +135,13 @@ where
     }
 
     fn size_hint(&self) -> (usize, Option<usize>) {
-        let (l, lo) = self.left.size_hint();
-        let (r, ro) = self.right.size_hint();
+        let (left_lower, left_upper) = self.left.size_hint();
+        let (right_lower, right_upper) = self.right.size_hint();
         (
-            l + r,
-            match (lo, ro) {
-                (Some(lo), Some(ro)) => Some(lo + ro),
-                // no predictable upper bound
-                _ => None,
-            },
+            left_lower.saturating_add(right_lower),
+            left_upper.and_then(|left_upper| {
+                right_upper.and_then(|right_upper| left_upper.checked_add(right_upper))
+            }),
         )
     }
 }
@@ -230,6 +228,16 @@ mod tests {
         let b = vec![UnOrd];
         let merger = MergeIter::with_custom_ordering(a, b, |_, _| true);
         let _ = merger.collect::<Vec<_>>();
+    }
+
+    #[test]
+    fn no_overflow_in_size_hint() {
+        let a = 0usize..;
+        let b = 0usize..;
+        let merger = MergeIter::new(a, b);
+        let (lower, upper) = merger.size_hint();
+        assert_eq!(lower, usize::MAX);
+        assert_eq!(upper, None);
     }
 
     fn is_sorted<I, T>(iter: I) -> bool

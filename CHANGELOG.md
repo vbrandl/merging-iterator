@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixes
+
+- Fix integer overflow in `MergeIter::size_hint`. Thanks @xzsxhcs ([#98](https://github.com/vbrandl/merging-iterator/issues/98), [#99](https://github.com/vbrandl/merging-iterator/pull/99))
+
 ### Changes
 
 - Update nix flake using dependabot ([#22](https://github.com/vbrandl/merging-iterator/pull/22))
@@ -14,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update dependencies, cargo edition, CI pipelines, dev environment, nix flake, audit, semver compatibility check ([#6](https://github.com/vbrandl/merging-iterator/pull/6))
 
 ### Dependencies
+
 - Bump `actions/checkout` from 5 to 7 ([#7](https://github.com/vbrandl/merging-iterator/pull/7), [#53](https://github.com/vbrandl/merging-iterator/pull/53))
 - Bump `rust-toolchain` from 1.92.0 to 1.101.0 ([#9](https://github.com/vbrandl/merging-iterator/pull/9), [#15](https://github.com/vbrandl/merging-iterator/pull/15), [#17](https://github.com/vbrandl/merging-iterator/pull/17), [#19](https://github.com/vbrandl/merging-iterator/pull/19), [#28](https://github.com/vbrandl/merging-iterator/pull/28), [#45](https://github.com/vbrandl/merging-iterator/pull/45), [#57](https://github.com/vbrandl/merging-iterator/pull/57), [#60](https://github.com/vbrandl/merging-iterator/pull/60), [#63](https://github.com/vbrandl/merging-iterator/pull/63), [#69](https://github.com/vbrandl/merging-iterator/pull/69), [#72](https://github.com/vbrandl/merging-iterator/pull/72), [#77](https://github.com/vbrandl/merging-iterator/pull/77), [#81](https://github.com/vbrandl/merging-iterator/pull/81), [#87](https://github.com/vbrandl/merging-iterator/pull/87), [#91](https://github.com/vbrandl/merging-iterator/pull/91), [#96](https://github.com/vbrandl/merging-iterator/pull/96))
 - Bump `actions/checkout` from 5 to 6 ([#7](https://github.com/vbrandl/merging-iterator/pull/7))

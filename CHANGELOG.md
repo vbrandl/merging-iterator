@@ -3,11 +3,11 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.3.1] 2026-12-30
 
 ### Fixes
 
-- Fix integer overflow in `MergeIter::size_hint`. Thanks @xzsxhcs ([#98](https://github.com/vbrandl/merging-iterator/issues/98), [#99](https://github.com/vbrandl/merging-iterator/pull/99))
+- Fix integer overflow in `MergeIter::size_hint`. Thanks [@xzsxhcs](https://github.com/xzsxhcs) ([#98](https://github.com/vbrandl/merging-iterator/issues/98), [#99](https://github.com/vbrandl/merging-iterator/pull/99))
 
 ### Changes
 
